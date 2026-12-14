@@ -38,6 +38,11 @@ def check_line(line: str) -> None:
     assert "held the door for one person" in line, "keep the courtesy"
     assert "forty people later" in line, "keep the escalation count"
     assert line.endswith("basically staff."), "keep the closing title"
+    # Revision after a local run: also guard the encoded size and
+    # spacing, so a stray double space or an over-long UTF-8 form
+    # can never slip into the submitted line unnoticed.
+    assert "  " not in line, "no double spaces"
+    assert len(line.encode("utf-8")) <= 160, "UTF-8 form fits the gate"
 
 
 def main() -> None:
